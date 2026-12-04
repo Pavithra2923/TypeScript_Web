@@ -124,4 +124,4 @@ office2_db.exec(`CREATE TABLE IF NOT EXISTS employees (
 // "SELECT d.dept_name, e.name FROM departments d LEFT JOIN employees e ON d.dept_id = e.dept_id" departname and emp name return
 // "SELECT d.dept_name, e.name FROM employees e LEFT JOIN departments d ON d.dept_id = e.dept_id" depid and emp nam retur 
 
-// 26
+// 26 
