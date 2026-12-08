@@ -86,21 +86,39 @@ hspl_db.exec(`CREATE TABLE IF NOT EXISTS patients (
 // console.log('show :>> ', show);
 
 // 12 For each doctor, show the patient with the highest bill.
-// const show = hspl_db.prepare(`SELECT d.name AS doc_name, MAX(p.bill) AS highest_bill FROM doctors d  JOIN patients p GROUP BY d.name`).all()
-// console.log('show :>> ', show);
+// const show12 = hspl_db.prepare(`
+//   SELECT d.name AS doctor_name, p.name AS patient_name, MAX(p.bill) AS highest_bill
+//   FROM doctors d
+//   JOIN patients p ON p.doctor_id = d.doctor_id
+//   GROUP BY d.name
+// `).all();
+// console.log('show12 :>> ', show12);
 
 // 13 For each visit year, show the oldest patient.
-// const show = hspl_db.prepare(`SELECT p.visit_year,MAX(p.age) AS oldest_patient FROM patients p GROUP BY p.visit_year`).all()
-// console.log('show :>> ', show);
+// const show13 = hspl_db.prepare(`
+//   SELECT visit_year, name AS patient_name, MAX(age) AS oldest_age
+//   FROM patients
+//   GROUP BY visit_year
+// `).all();
+// console.log('show13 :>> ', show13);
 
 // 14 For each specialty, show the youngest patient and their age.
-// const show = hspl_db.prepare(`SELECT d.specialty,MIN(p.age) AS youngest_patient FROM doctors d JOIN patients p ON p.doctor_id = d.doctor_id GROUP BY d.specialty`).all()
-// console.log('show :>> ', show);
+// const show14 = hspl_db.prepare(`
+// //   SELECT d.specialty, p.name AS patient_name, MIN(p.age) AS youngest_age
+// //   FROM doctors d
+// //   JOIN patients p ON p.doctor_id = d.doctor_id
+// //   GROUP BY d.specialty
+// // `).all();
+// console.log('show14 :>> ', show14);
 
 // 15 For each doctor's city, show the patient with the lowest bill.
-// const show = hspl_db.prepare(`SELECT d.city,MIN(p.bill) AS lowest_bill FROM doctors d JOIN patients p ON 
-//     p.doctor_id = d.doctor_id GROUP BY d.city`).all()
-// console.log('show :>> ', show);
+// const show15 = hspl_db.prepare(`
+//   SELECT d.city, p.name AS patient_name, MIN(p.bill) AS lowest_bill
+//   FROM doctors d
+//   JOIN patients p ON p.doctor_id = d.doctor_id
+//   GROUP BY d.city
+// `).all();
+// console.log('show15 :>> ', show15);
 
 // 16 Show doctors with no patients, with their specialty.
 // const show = hspl_db.prepare(`SELECT d.name AS doctor_name , d.specialty  FROM doctors d LEFT JOIN patients p
